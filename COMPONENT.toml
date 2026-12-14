@@ -1,0 +1,17 @@
+[component]
+name = "SigmaOS-csplit"
+tier = 2
+stability = "stable"
+language = "rust"
+license = "GPL-3.0-or-later"
+description = "csplit — split a file into pieces by context"
+upstream = []
+
+[contract]
+provides = ["csplit"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test"
+next_milestone = "Maintained"
