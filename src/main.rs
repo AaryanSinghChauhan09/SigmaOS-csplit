@@ -185,7 +185,7 @@ fn parse_args() -> Result<Parsed, ExitCode> {
                 Some(b'q') | Some(b's') => opts.suppress_count = true,
                 Some(b'z') => opts.elide_empty = true,
                 Some(0) => {
-                    print!("{}", HELP);
+                    print!("{}", with_translation_line(HELP));
                     return Err(ExitCode::SUCCESS);
                 }
                 Some(1) => {
@@ -315,6 +315,70 @@ fn parse_digits(arg: &[u8]) -> Result<usize, String> {
         ));
     }
     Ok(v as usize)
+}
+
+/// Whether the resolved LC_MESSAGES locale name starts with "en_", which
+/// suppresses the translation-bugs line in GNU --help output
+/// (coreutils emit_ancillary_info). LC_ALL > LC_MESSAGES > LANG; an
+/// "en_*" locale that is not installed resolves to "C" instead.
+fn lc_messages_is_en() -> bool {
+    let candidate = ["LC_ALL", "LC_MESSAGES", "LANG"]
+        .iter()
+        .filter_map(std::env::var_os)
+        .find(|v| !v.is_empty())
+        .map(|v| v.to_string_lossy().into_owned())
+        .unwrap_or_else(|| "C".to_string());
+    candidate.starts_with("en_") && locale_installed(&candidate)
+}
+
+fn locale_installed(name: &str) -> bool {
+    use std::sync::OnceLock;
+    static LIST: OnceLock<Vec<String>> = OnceLock::new();
+    let list = LIST.get_or_init(|| {
+        std::process::Command::new("locale")
+            .arg("-a")
+            .output()
+            .map(|o| {
+                String::from_utf8_lossy(&o.stdout)
+                    .lines()
+                    .map(str::to_owned)
+                    .collect()
+            })
+            .unwrap_or_default()
+    });
+    let want = split_locale(name);
+    list.iter()
+        .map(|e| split_locale(e.trim()))
+        .any(|(l, c)| l == want.0 && c == want.1)
+}
+
+fn split_locale(name: &str) -> (String, String) {
+    match name.split_once('.') {
+        Some((l, c)) => (l.to_string(), normalize_codeset(c)),
+        None => (name.to_string(), String::new()),
+    }
+}
+
+fn normalize_codeset(codeset: &str) -> String {
+    codeset
+        .chars()
+        .filter(|ch| ch.is_ascii_alphanumeric())
+        .flat_map(char::to_lowercase)
+        .collect()
+}
+
+/// Insert the translation-bugs line after the online-help footer when
+/// the locale calls for it, mirroring coreutils emit_ancillary_info().
+fn with_translation_line(help: &str) -> String {
+    if lc_messages_is_en() {
+        return help.to_string();
+    }
+    const ANCHOR: &str = "GNU coreutils online help: <https://www.gnu.org/software/coreutils/>\n";
+    help.replacen(
+        ANCHOR,
+        &format!("{ANCHOR}Report any translation bugs to <https://translationproject.org/team/>\n"),
+        1,
+    )
 }
 
 fn main() -> ExitCode {
