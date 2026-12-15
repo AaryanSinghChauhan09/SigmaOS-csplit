@@ -23,4 +23,6 @@ cargo fmt --check
 
 ## Component notes
 
-- csplit — split a file into pieces by context
+- csplit(1)-compatible file splitter
+- Hand-written POSIX BRE + GNU extensions engine; no regex crate
+- Fidelity target: byte-identical observable behaviour vs GNU csplit 9.4
