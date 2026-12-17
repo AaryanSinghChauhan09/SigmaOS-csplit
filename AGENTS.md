@@ -26,3 +26,7 @@ cargo fmt --check
 - csplit(1)-compatible file splitter
 - Hand-written POSIX BRE + GNU extensions engine; no regex crate
 - Fidelity target: byte-identical observable behaviour vs GNU csplit 9.4
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-csplit-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
