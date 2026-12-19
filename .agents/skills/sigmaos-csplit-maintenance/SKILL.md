@@ -1,6 +1,6 @@
 ---
 name: sigmaos-csplit-maintenance
-description: Maintain SigmaOS-csplit (system): csplit — split a file into pieces by context
+description: "Maintain SigmaOS-csplit (system): csplit — split a file into pieces by context"
 ---
 
 # SigmaOS-csplit Maintenance & Parity Skill
