@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  csplit
+- Provides:  `csplit`
 depends_on = 
 
 maturity
