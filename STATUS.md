@@ -3,7 +3,7 @@
 ## Component
 
 - **Name:** SigmaOS-csplit
-- **Description:** csplit — split a file into pieces by context
+- **Description:** Split a file into pieces by context
 - **Manifest:** `COMPONENT.toml`
 - **Agent rules:** `AGENTS.md`
 

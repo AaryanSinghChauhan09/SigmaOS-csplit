@@ -1,10 +1,10 @@
 # SigmaOS-csplit
 
-csplit — split a file into pieces by context
+Split a file into pieces by context
 
 ## Overview
 
-`SigmaOS-csplit` — csplit — split a file into pieces by context. It follows the fleet-wide
+`SigmaOS-csplit` — Split a file into pieces by context. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 

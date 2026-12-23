@@ -1,6 +1,6 @@
 # SigmaOS-csplit Component Wiki
 
-csplit — split a file into pieces by context
+Split a file into pieces by context
 
 ## Overview
 

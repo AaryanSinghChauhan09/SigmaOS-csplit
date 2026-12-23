@@ -13,7 +13,7 @@ Use this skill whenever modifying `SigmaOS-csplit` code, tests, manifests, or do
 |-------|-------|
 | **Name** | `SigmaOS-csplit` |
 | **Kebab** | `csplit` |
-| **Description** | csplit — split a file into pieces by context |
+| **Description** | Split a file into pieces by context |
 | **Version** | 0.1.0 |
 | **Kind** | component |
 | **Category** | Utilities |

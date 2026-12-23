@@ -1,6 +1,6 @@
 # SigmaOS-csplit
 
-- **Description:** csplit — split a file into pieces by context
+- **Description:** Split a file into pieces by context
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~2040 non-empty LOC
 - **Tests:** `tests/` present
